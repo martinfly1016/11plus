@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>11+ Maths Lesson 6: Review, Column Addition &amp; Subtraction, BIDMAS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#edf2f0;
+        --card:#ffffff;
+        --ink:#1c2733;
+        --ink-soft:#4a5a68;
+        --line:#d5dee2;
+        --teal:#0f766e;
+        --teal-soft:#e0f2ef;
+        --red:#cf3527;
+        --red-soft:#fdecea;
+        --amber:#b97d0a;
+        --amber-soft:#fdf3d8;
+        --hl:#ffe08a;
+        --ok:#177245;
+        --ok-soft:#e2f4e9;
+        --no:#b3261e;
+        --no-soft:#fdecea;
+        --chip:#eef3f5;
+        --input-bg:#ffffff;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#10161c;
+          --card:#1a232d;
+          --ink:#e7eef4;
+          --ink-soft:#a7b6c2;
+          --line:#33424f;
+          --teal:#2dd4bf;
+          --teal-soft:#123b37;
+          --red:#f0735f;
+          --red-soft:#452622;
+          --amber:#f2b544;
+          --amber-soft:#3d3413;
+          --hl:#6b5510;
+          --ok:#4ade80;
+          --ok-soft:#14301f;
+          --no:#f28b82;
+          --no-soft:#452622;
+          --chip:#232f3b;
+          --input-bg:#121a21;
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Nunito","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+        line-height:1.55; font-size:17px;
+      }
+      .wrap{ max-width:880px; margin:0 auto; padding:20px 16px 56px; }
+      h1{ font-size:1.65rem; font-weight:900; margin:6px 0 4px; line-height:1.3; }
+      h1 .en{ display:block; font-size:1.02rem; font-weight:800; color:var(--teal); margin-top:2px; }
+      .lead{ color:var(--ink-soft); margin:8px 0 14px; font-size:1.02rem; }
+      .route{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 6px; }
+      .route span{ background:var(--chip); border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-weight:800; font-size:.9rem; }
+      .route span b{ color:var(--teal); }
+      section.card{
+        background:var(--card); border:1px solid var(--line); border-radius:18px;
+        padding:22px 20px 10px; margin:20px 0;
+      }
+      .sec-head{ display:flex; align-items:flex-start; gap:14px; margin-bottom:6px; }
+      .badge{
+        flex:0 0 auto; width:46px; height:46px; border-radius:14px;
+        display:flex; align-items:center; justify-content:center;
+        font-size:1.35rem; font-weight:900; color:#fff; background:var(--teal);
+      }
+      .badge.red{ background:var(--red); }
+      .badge.amber{ background:var(--amber); }
+      .badge.navy{ background:#2f5d8a; }
+      @media (prefers-color-scheme: dark){ .badge.navy{ background:#3d74a8; } }
+      .sec-head h2{ margin:0; font-size:1.28rem; font-weight:900; line-height:1.3; }
+      .sec-head h2 .en{ display:block; font-size:.92rem; color:var(--teal); font-weight:800; }
+      .sec-head p{ margin:4px 0 0; color:var(--ink-soft); font-size:.97rem; }
+      .score-chip{
+        margin-left:auto; flex:0 0 auto; background:var(--chip); border:1px solid var(--line);
+        border-radius:999px; padding:6px 12px; font-weight:800; font-size:.88rem; white-space:nowrap;
+      }
+      .recap{
+        background:var(--teal-soft); border-radius:14px; padding:13px 16px; margin:12px 0 4px;
+        font-size:.99rem;
+      }
+      .recap b.t{ color:var(--teal); }
+      .recap ul{ margin:6px 0 2px; padding-left:20px; }
+      .recap li{ margin:3px 0; }
+      h3.sub{ font-size:1.1rem; font-weight:900; margin:22px 0 4px; }
+      h3.sub .en{ color:var(--teal); font-size:.9rem; font-weight:800; }
+      p.note{ color:var(--ink-soft); margin:4px 0 10px; }
+      /* ---------- questions ---------- */
+      .q{ border-top:1px dashed var(--line); padding:16px 0 18px; }
+      .q:first-child{ border-top:none; }
+      .q-num{ display:inline-block; background:var(--chip); border-radius:8px; padding:1px 9px; font-weight:900; font-size:.85rem; margin-right:8px; }
+      .q-text{ font-weight:800; font-size:1.05rem; }
+      .calc{
+        display:inline-block; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+        background:var(--chip); border-radius:8px; padding:2px 10px; margin:6px 0 2px; font-weight:700; font-size:1.05rem;
+      }
+      .ans-row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px; }
+      input.ans{
+        font:inherit; font-size:1.15rem; font-weight:800; color:var(--ink);
+        background:var(--input-bg); border:2px solid var(--line); border-radius:12px;
+        padding:10px 14px; width:190px; min-height:52px;
+      }
+      input.ans:focus{ outline:none; border-color:var(--teal); }
+      input.ans.right{ border-color:var(--ok); background:var(--ok-soft); }
+      input.ans.wrong{ border-color:var(--no); background:var(--no-soft); }
+      button{
+        font:inherit; font-weight:800; cursor:pointer; border-radius:12px;
+        border:2px solid var(--teal); background:var(--teal); color:#fff;
+        padding:10px 20px; min-height:52px; font-size:1rem;
+      }
+      button.ghost{ background:transparent; color:var(--teal); }
+      button:disabled{ opacity:.45; cursor:default; }
+      .opts{ display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+      .opts button{
+        background:var(--card); color:var(--ink); border:2px solid var(--line);
+        min-height:52px; padding:10px 18px; font-size:1.02rem;
+      }
+      .opts button:hover{ border-color:var(--teal); }
+      .opts button.right{ border-color:var(--ok); background:var(--ok-soft); color:var(--ink); }
+      .opts button.wrong{ border-color:var(--no); background:var(--no-soft); color:var(--ink); }
+      .opts button:disabled{ opacity:1; }
+      .opts button.dim:disabled{ opacity:.45; }
+      .fb{ display:none; margin-top:12px; border-radius:12px; padding:11px 14px; font-weight:700; font-size:.98rem; }
+      .fb.show{ display:block; }
+      .fb.ok{ background:var(--ok-soft); color:var(--ok); }
+      .fb.no{ background:var(--no-soft); color:var(--no); }
+      .why{
+        display:none; margin-top:10px; background:var(--amber-soft); border-radius:12px;
+        padding:12px 15px; font-size:.98rem;
+      }
+      .why.show{ display:block; }
+      .why b.t{ color:var(--amber); }
+      /* ---------- steppers ---------- */
+      .stepper{ background:var(--chip); border-radius:16px; padding:18px 16px 14px; margin:14px 0; }
+      .cm{ display:grid; grid-template-columns:30px repeat(5,46px); justify-content:center; row-gap:2px;
+        font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:1.55rem; font-weight:700; }
+      .cm .cell{ text-align:center; padding:2px 0; border-radius:8px; position:relative; min-height:1.5em; }
+      .cm .cell.hl{ background:var(--hl); }
+      .cm .carry{ color:var(--red); font-size:1.05rem; font-weight:900; }
+      .cm .op{ text-align:center; color:var(--teal); font-weight:900; }
+      .cm .line{ grid-column:1 / -1; border-bottom:3px solid var(--ink); margin:3px 0; }
+      .cm .res{ color:var(--teal); font-weight:900; }
+      .cm .sup{
+        display:block; font-size:.82rem; line-height:1.1; color:var(--red); font-weight:900; min-height:1.05em;
+      }
+      .cm .crossed{ text-decoration:line-through; text-decoration-thickness:3px; text-decoration-color:var(--red); opacity:.55; }
+      .step-note{
+        background:var(--card); border:1px solid var(--line); border-radius:12px;
+        padding:12px 15px; margin-top:14px; font-size:1rem; min-height:3.2em;
+      }
+      .step-ctrl{ display:flex; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap; }
+      .step-ctrl .count{ font-weight:800; color:var(--ink-soft); font-size:.92rem; }
+      .step-ctrl button{ min-height:48px; padding:8px 18px; }
+      .ls-lines{ margin:6px 0 2px; }
+      .ls-line{
+        display:none; border-radius:12px; padding:11px 15px; margin:8px 0; font-size:1.02rem;
+        background:var(--card); border:1px solid var(--line); font-weight:700;
+      }
+      .ls-line.show{ display:block; }
+      .ls-line.bad{ background:var(--no-soft); border-color:var(--no); }
+      .ls-line.good{ background:var(--ok-soft); border-color:var(--ok); }
+      .ls-line.warn{ background:var(--amber-soft); border-color:var(--amber); }
+      .ls-line .big{ font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:1.15rem; font-weight:900; }
+      /* ---------- BIDMAS ladder ---------- */
+      .ladder{ margin:12px 0; display:grid; gap:9px; }
+      .rung{ display:flex; align-items:center; gap:13px; background:var(--chip); border-radius:14px; padding:10px 15px; }
+      .rung .ltr{
+        flex:0 0 auto; min-width:52px; height:52px; padding:0 8px; border-radius:12px; color:#fff;
+        display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:900; background:var(--teal);
+      }
+      .rung:nth-child(2) .ltr{ background:#2f5d8a; }
+      .rung:nth-child(3) .ltr{ background:var(--amber); }
+      .rung:nth-child(4) .ltr{ background:var(--red); }
+      .rung .what{ font-weight:900; font-size:1.02rem; }
+      .rung .what small{ display:block; font-weight:700; color:var(--ink-soft); font-size:.9rem; }
+      .vs{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+      @media (max-width:640px){ .vs{ grid-template-columns:1fr; } }
+      /* ---------- final ---------- */
+      .progress{ height:14px; background:var(--chip); border-radius:999px; overflow:hidden; margin:12px 0 4px; border:1px solid var(--line); }
+      .progress i{ display:block; height:100%; width:0; background:var(--teal); transition:width .3s; }
+      .summary{ display:none; background:var(--teal-soft); border-radius:16px; padding:18px; margin:16px 0 8px; }
+      .summary.show{ display:block; }
+      .summary h3{ margin:0 0 4px; font-size:1.25rem; font-weight:900; }
+      .skillrow{ display:flex; align-items:center; gap:12px; margin:9px 0; font-weight:800; }
+      .skillrow .nm{ flex:0 0 128px; font-size:.95rem; }
+      .skillrow .bar{ flex:1; height:13px; background:var(--card); border:1px solid var(--line); border-radius:999px; overflow:hidden; }
+      .skillrow .bar i{ display:block; height:100%; background:var(--teal); }
+      .skillrow .sc{ flex:0 0 52px; text-align:right; }
+      .final-locked{ opacity:.45; pointer-events:none; }
+      .startbox{ background:var(--amber-soft); border-radius:14px; padding:15px 17px; margin:12px 0; }
+      footer{ color:var(--ink-soft); font-size:.94rem; text-align:center; margin-top:26px; }
+      @media (max-width:520px){
+        .cm{ grid-template-columns:24px repeat(5,38px); font-size:1.3rem; }
+        input.ans{ width:160px; }
+        .sec-head h2{ font-size:1.15rem; }
+        .skillrow .nm{ flex-basis:104px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>第六课 · 列式加减法与运算顺序
+          <span class="en">Lesson 6: Column Addition &amp; Subtraction + BIDMAS</span>
+        </h1>
+        <p class="lead">老规矩：先用三组快速复习热身（四舍五入、罗马数字、因数倍数质数），再学两个新知识点——<b>列式加法与减法</b>（进位、跨 0 借位、逆运算验算）和 <b>BIDMAS 运算顺序</b>，最后是 20 题期末挑战。</p>
+        <div class="route">
+          <span><b>复习 A</b> 四舍五入</span>
+          <span><b>复习 B</b> 罗马数字</span>
+          <span><b>复习 C</b> 因数·倍数·质数</span>
+          <span><b>新课 D</b> 列式加减法</span>
+          <span><b>新课 E</b> BIDMAS</span>
+          <span><b>期末</b> 挑战 20 题</span>
+        </div>
+      </header>
+
+      <!-- ================= REVIEW A ================= -->
+      <section class="card" id="secA">
+        <div class="sec-head">
+          <div class="badge">A</div>
+          <div>
+            <h2>复习 A · 四舍五入 <span class="en">Review A: Rounding — quick drill</span></h2>
+            <p>不重新讲，只热身。做错了看方法，马上改过来。</p>
+          </div>
+          <div class="score-chip" id="score-revA">答对 0 / 5</div>
+        </div>
+        <div class="recap"><b class="t">10 秒规则：</b>看「决定位」——要舍入那一位<b>右边紧挨着</b>的一位。0–4 舍去（round down），5–9 进一（round up）。只看原数，一步到位。</div>
+        <div id="list-revA"></div>
+      </section>
+
+      <!-- ================= REVIEW B ================= -->
+      <section class="card" id="secB">
+        <div class="sec-head">
+          <div class="badge navy">B</div>
+          <div>
+            <h2>复习 B · 罗马数字 <span class="en">Review B: Roman Numerals — quick drill</span></h2>
+            <p>这次专挑带 CM、CD、XC、XL 的难题。</p>
+          </div>
+          <div class="score-chip" id="score-revB">答对 0 / 5</div>
+        </div>
+        <div class="recap"><b class="t">10 秒规则：</b>I = 1，V = 5，X = 10，L = 50，C = 100，D = 500，M = 1,000。小数字在大数字<b>前面 = 减</b>：IV = 4，IX = 9，XL = 40，XC = 90，CD = 400，CM = 900。只有 I、X、C 能放在前面减，而且只减一位。</div>
+        <div id="list-revB"></div>
+      </section>
+
+      <!-- ================= REVIEW C ================= -->
+      <section class="card" id="secC">
+        <div class="sec-head">
+          <div class="badge amber">C</div>
+          <div>
+            <h2>复习 C · 因数、倍数与质数 <span class="en">Review C: Factors, Multiples &amp; Primes</span></h2>
+            <p>最后两题是「热身链接」：把第三课的平方数、第四五课的长乘法也叫回来热热身。</p>
+          </div>
+          <div class="score-chip" id="score-revC">答对 0 / 7</div>
+        </div>
+        <div class="recap"><b class="t">10 秒规则：</b>因数要<b>成对找</b>（factor pairs）；质数（prime）只有 2 个因数：1 和它本身；合数（composite）的因数更多。HCF = 共同因数里最大的，LCM = 共同倍数里最小的——用<b>列举法</b>（listing）最稳。</div>
+        <div id="list-revC"></div>
+      </section>
+
+      <!-- ================= TOPIC D ================= -->
+      <section class="card" id="secD">
+        <div class="sec-head">
+          <div class="badge red">D</div>
+          <div>
+            <h2>新课 D · 列式加法与减法 <span class="en">New: Column Addition &amp; Subtraction</span></h2>
+            <p>大数字加减法，靠的不是心算快，而是竖式排得整齐、进位借位不丢。</p>
+          </div>
+          <div class="score-chip" id="score-topicD">答对 0 / 11</div>
+        </div>
+
+        <h3 class="sub">为什么要用列式？ <span class="en">Why columns?</span></h3>
+        <div class="recap">
+          <b class="t">三条规矩：</b>
+          <ul>
+            <li><b>数位对齐</b>（line up the place values）：个位对个位、十位对十位、百位对百位……对不齐，后面全错。</li>
+            <li><b>从个位开始</b>（start from the ones）：永远从最小的一位往左算。</li>
+            <li><b>满十进一、不够借一</b>（carry &amp; exchange）：10 个一 = 1 个十；借来的 1 个十 = 10 个一。</li>
+          </ul>
+        </div>
+
+        <h3 class="sub">例题 · 加法竖式一步步走 <span class="en">Worked example: 47,856 + 28,497</span></h3>
+        <p class="note">这道题几乎每一位都要进位。点「下一步」，看红色的进位数字是怎么一位一位往左走的。</p>
+        <div class="stepper" id="cs-add"></div>
+
+        <h3 class="sub">自己练 · 加法 <span class="en">Practise: addition</span></h3>
+        <div id="list-addPrac"></div>
+
+        <h3 class="sub">例题 · 减法与借位 <span class="en">Worked example: 72,546 − 31,278</span></h3>
+        <p class="note">减法不够减时，就向左边一位「借 1」——借来的 1 代表 10。被借走的那一位会变小，竖式上方会标出新数字。</p>
+        <div class="stepper" id="cs-sub"></div>
+
+        <h3 class="sub">陷阱诊所 · 跨 0 借位 <span class="en">Trap clinic: subtracting across zeros</span></h3>
+        <p class="note">减法最难的一关：<b>50,003 − 2,847</b>。个位 3 不够减 7，想借位——可是十位、百位、千位全是 0，没东西可借！只能一路借到万位，看借位链怎么一节一节传过去。</p>
+        <div class="stepper" id="cs-zero"></div>
+
+        <h3 class="sub">自己练 · 减法、验算与应用题 <span class="en">Practise: subtraction, inverse checks &amp; word problems</span></h3>
+        <p class="note">记住验算口诀：<b>减法用加法验算</b>（差 + 减数 = 被减数），<b>加法用减法验算</b>。算完大题，花十秒验算，能救回很多分。</p>
+        <div id="list-subPrac"></div>
+      </section>
+
+      <!-- ================= TOPIC E ================= -->
+      <section class="card" id="secE">
+        <div class="sec-head">
+          <div class="badge">E</div>
+          <div>
+            <h2>新课 E · 运算顺序 BIDMAS <span class="en">New: Order of Operations</span></h2>
+            <p>一道算式里有好几种运算时，先算哪个、后算哪个，是有「交通规则」的。</p>
+          </div>
+          <div class="score-chip" id="score-topicE">答对 0 / 6</div>
+        </div>
+
+        <h3 class="sub">先看一个陷阱 <span class="en">The classic trap: 3 + 4 × 5</span></h3>
+        <p class="note">大多数人第一眼会说 35。点「下一步」，看看为什么 35 是错的。</p>
+        <div class="stepper">
+          <div class="ls-lines" id="ls-trap"></div>
+          <div class="step-ctrl">
+            <button type="button" data-ls-next="ls-trap">下一步 Next</button>
+            <span class="count" data-ls-count="ls-trap"></span>
+          </div>
+        </div>
+
+        <h3 class="sub">BIDMAS 阶梯 <span class="en">The BIDMAS ladder</span></h3>
+        <div class="ladder">
+          <div class="rung"><div class="ltr">B</div><div class="what">Brackets 括号<small>最先算——括号里的是「贵宾」，永远第一位</small></div></div>
+          <div class="rung"><div class="ltr">I</div><div class="what">Indices 指数<small>像 3² = 3 × 3 这样的平方（第三课学过平方数！）</small></div></div>
+          <div class="rung"><div class="ltr">DM</div><div class="what">Division &amp; Multiplication 除法和乘法<small>同一级！谁在左先算谁 → 从左到右</small></div></div>
+          <div class="rung"><div class="ltr">AS</div><div class="what">Addition &amp; Subtraction 加法和减法<small>同一级！同样从左到右，最后才轮到它们</small></div></div>
+        </div>
+        <p class="note">一句话记住：<b>先括号，再指数；乘除同级左到右，加减同级左到右。</b></p>
+
+        <h3 class="sub">例题 1 · 先除后减 <span class="en">Worked example: 20 − 6 ÷ 2</span></h3>
+        <div class="stepper">
+          <div class="ls-lines" id="ls-we1"></div>
+          <div class="step-ctrl">
+            <button type="button" data-ls-next="ls-we1">下一步 Next</button>
+            <span class="count" data-ls-count="ls-we1"></span>
+          </div>
+        </div>
+
+        <h3 class="sub">例题 2 · 括号改变一切 <span class="en">Brackets change everything</span></h3>
+        <p class="note">同样的数字、同样的运算，只差一对括号。左右两道各点几步，对比着看：</p>
+        <div class="vs">
+          <div class="stepper">
+            <div class="ls-lines" id="ls-we2a"></div>
+            <div class="step-ctrl">
+              <button type="button" data-ls-next="ls-we2a">下一步 Next</button>
+              <span class="count" data-ls-count="ls-we2a"></span>
+            </div>
+          </div>
+          <div class="stepper">
+            <div class="ls-lines" id="ls-we2b"></div>
+            <div class="step-ctrl">
+              <button type="button" data-ls-next="ls-we2b">下一步 Next</button>
+              <span class="count" data-ls-count="ls-we2b"></span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub">例题 3 · 同级从左到右 <span class="en">Worked example: 24 ÷ 4 × 2</span></h3>
+        <div class="stepper">
+          <div class="ls-lines" id="ls-we3"></div>
+          <div class="step-ctrl">
+            <button type="button" data-ls-next="ls-we3">下一步 Next</button>
+            <span class="count" data-ls-count="ls-we3"></span>
+          </div>
+        </div>
+
+        <h3 class="sub">自己练 · BIDMAS <span class="en">Practise: order of operations</span></h3>
+        <div id="list-bidPrac"></div>
+      </section>
+
+      <!-- ================= FINAL ================= -->
+      <section class="card" id="secF">
+        <div class="sec-head">
+          <div class="badge red">F</div>
+          <div>
+            <h2>期末挑战 · 20 题 <span class="en">The Final Challenge — 20 Questions</span></h2>
+            <p>四舍五入 3 题、罗马数字 3 题、因数倍数质数 4 题、列式加减 5 题、BIDMAS 5 题。<b>每题只有一次机会</b>，答完立刻讲方法。纸和笔准备好，竖式要在纸上认真写！</p>
+          </div>
+          <div class="score-chip" id="score-final">0 / 20</div>
+        </div>
+        <div class="startbox" id="final-startbox">
+          <b>准备好了吗？</b> 点下面的按钮开始挑战。开始之后每道题只能答一次，所以先想清楚、在纸上算好，再填答案。
+          <div style="margin-top:12px"><button type="button" id="final-start">开始挑战 Start</button></div>
+        </div>
+        <div class="progress"><i id="final-bar"></i></div>
+        <p class="note" id="final-progress-text">已完成 0 / 20 题</p>
+        <div id="list-final" class="final-locked"></div>
+        <div class="summary" id="final-summary">
+          <h3 id="summary-title">挑战完成！</h3>
+          <p id="summary-msg" style="margin:0 0 8px"></p>
+          <div id="summary-skills"></div>
+          <div style="margin-top:14px"><button type="button" class="ghost" id="final-reset">再试一次 Try again</button></div>
+        </div>
+      </section>
+
+      <footer>做完期末挑战，把五项小分告诉爸爸——下一课会针对最弱的一项继续加强。</footer>
+    </div>
+
+    <script>
+    /* ================= Column stepper ================= */
+    function makeColumnStepper(id, cfg){
+      var el = document.getElementById(id);
+      var n = cfg.top.length, i, html = '<div class="cm">';
+      if(cfg.carryRow){
+        html += '<div class="cell"></div>';
+        for(i=0;i<n;i++) html += '<div class="cell carry" data-carry="'+i+'"></div>';
+      }
+      html += '<div class="cell"></div>';
+      for(i=0;i<n;i++){
+        html += '<div class="cell" data-top="'+i+'">' +
+          (cfg.annotate ? '<span class="sup"></span>' : '') +
+          '<span class="dig">'+cfg.top.charAt(i)+'</span></div>';
+      }
+      html += '<div class="cell op">'+cfg.op+'</div>';
+      for(i=0;i<n;i++) html += '<div class="cell" data-bot="'+i+'">'+cfg.bottom.charAt(i)+'</div>';
+      html += '<div class="line"></div>';
+      html += '<div class="cell"></div>';
+      for(i=0;i<n;i++) html += '<div class="cell res" data-res="'+i+'"></div>';
+      html += '</div>';
+      html += '<div class="step-note"></div>';
+      html += '<div class="step-ctrl"><button type="button" class="ghost" data-prev>上一步</button>' +
+              '<button type="button" data-next>下一步 Next</button><span class="count"></span></div>';
+      el.innerHTML = html;
+      var step = 0;
+      var prevBtn = el.querySelector('[data-prev]'), nextBtn = el.querySelector('[data-next]');
+      function render(){
+        var s = cfg.steps[step];
+        el.querySelectorAll('[data-carry]').forEach(function(c){
+          var j = +c.getAttribute('data-carry');
+          c.textContent = (s.carries && s.carries[j]) ? s.carries[j] : '';
+        });
+        el.querySelectorAll('[data-top]').forEach(function(c){
+          var j = +c.getAttribute('data-top');
+          var sup = c.querySelector('.sup'), dig = c.querySelector('.dig');
+          if(sup) sup.textContent = (s.sup && s.sup[j]) ? s.sup[j] : '';
+          if(s.cross && s.cross.indexOf(j) >= 0) dig.classList.add('crossed'); else dig.classList.remove('crossed');
+        });
+        el.querySelectorAll('.cell').forEach(function(c){ c.classList.remove('hl'); });
+        if(s.col >= 0){
+          ['data-carry','data-top','data-bot','data-res'].forEach(function(attr){
+            var c = el.querySelector('['+attr+'="'+s.col+'"]');
+            if(c) c.classList.add('hl');
+          });
+        }
+        el.querySelectorAll('[data-res]').forEach(function(c){
+          var j = +c.getAttribute('data-res');
+          c.textContent = (s.result && s.result[j]) ? s.result[j] : '';
+        });
+        el.querySelector('.step-note').innerHTML = s.note;
+        el.querySelector('.count').textContent = '步骤 ' + (step+1) + ' / ' + cfg.steps.length;
+        prevBtn.disabled = (step === 0);
+        nextBtn.disabled = (step === cfg.steps.length - 1);
+        nextBtn.textContent = (step === cfg.steps.length - 1) ? '完成 ✓' : '下一步 Next';
+      }
+      prevBtn.addEventListener('click', function(){ if(step > 0){ step--; render(); } });
+      nextBtn.addEventListener('click', function(){ if(step < cfg.steps.length - 1){ step++; render(); } });
+      render();
+    }
+
+    makeColumnStepper('cs-add', {
+      top:'47856', op:'+', bottom:'28497', carryRow:true, annotate:false,
+      steps:[
+        {col:-1, carries:['','','','',''], result:['','','','',''],
+         note:'<b>先估算：</b>47,856 + 28,497 ≈ 48,000 + 28,000 = <b>76,000</b>。答案应该在 76,000 左右。数位已经对齐，从<b>个位</b>开始算！'},
+        {col:4, carries:['','','','1',''], result:['','','','','3'],
+         note:'<b>个位：</b>6 + 7 = 13。写 <b>3</b>，向十位<b>进 1</b>（上面红色的小 1）。'},
+        {col:3, carries:['','','1','1',''], result:['','','','5','3'],
+         note:'<b>十位：</b>5 + 9 + 进位 1 = 15。写 <b>5</b>，向百位<b>进 1</b>。'},
+        {col:2, carries:['','1','1','1',''], result:['','','3','5','3'],
+         note:'<b>百位：</b>8 + 4 + 进位 1 = 13。写 <b>3</b>，向千位<b>进 1</b>。'},
+        {col:1, carries:['1','1','1','1',''], result:['','6','3','5','3'],
+         note:'<b>千位：</b>7 + 8 + 进位 1 = 16。写 <b>6</b>，向万位<b>进 1</b>。'},
+        {col:0, carries:['1','1','1','1',''], result:['7','6','3','5','3'],
+         note:'<b>万位：</b>4 + 2 + 进位 1 = 7。答案是 <b>76,353</b>——和估算的 76,000 很接近 ✓。验算一下：76,353 − 28,497 = 47,856 ✓ 对上了！'}
+      ]
+    });
+
+    makeColumnStepper('cs-sub', {
+      top:'72546', op:'−', bottom:'31278', carryRow:false, annotate:true,
+      steps:[
+        {col:-1, sup:{}, cross:[], result:['','','','',''],
+         note:'<b>先估算：</b>72,546 − 31,278 ≈ 73,000 − 31,000 = <b>42,000</b>。同样从<b>个位</b>开始。'},
+        {col:4, sup:{3:'3',4:'16'}, cross:[3,4], result:['','','','','8'],
+         note:'<b>个位：</b>6 不够减 8！向十位<b>借 1</b>：个位变成 <b>16</b>，十位的 4 变成 <b>3</b>。16 − 8 = <b>8</b>。'},
+        {col:3, sup:{2:'4',3:'13',4:'16'}, cross:[2,3,4], result:['','','','6','8'],
+         note:'<b>十位：</b>3 不够减 7！向百位<b>借 1</b>：十位变成 <b>13</b>，百位的 5 变成 <b>4</b>。13 − 7 = <b>6</b>。'},
+        {col:2, sup:{2:'4',3:'13',4:'16'}, cross:[2,3,4], result:['','','2','6','8'],
+         note:'<b>百位：</b>4 − 2 = <b>2</b>。这一位够减，不用借。'},
+        {col:1, sup:{2:'4',3:'13',4:'16'}, cross:[2,3,4], result:['','1','2','6','8'],
+         note:'<b>千位：</b>2 − 1 = <b>1</b>。'},
+        {col:0, sup:{2:'4',3:'13',4:'16'}, cross:[2,3,4], result:['4','1','2','6','8'],
+         note:'<b>万位：</b>7 − 3 = <b>4</b>。答案是 <b>41,268</b>，接近估算的 42,000 ✓。验算：41,268 + 31,278 = 72,546 ✓'}
+      ]
+    });
+
+    makeColumnStepper('cs-zero', {
+      top:'50003', op:'−', bottom:'02847', carryRow:false, annotate:true,
+      steps:[
+        {col:-1, sup:{}, cross:[], result:['','','','',''],
+         note:'被减数是 <b>50,003</b>。个位 3 不够减 7，想借位——可是十位、百位、千位<b>全是 0</b>！别慌，借位可以「接力」：一路借到万位去。'},
+        {col:1, sup:{0:'4',1:'10'}, cross:[0,1], result:['','','','',''],
+         note:'<b>第一棒：</b>向万位借 1。万位 5 变成 <b>4</b>，千位的 0 变成 <b>10</b>。'},
+        {col:2, sup:{0:'4',1:'9',2:'10'}, cross:[0,1,2], result:['','','','',''],
+         note:'<b>第二棒：</b>千位把 1 借给百位。千位剩 <b>9</b>，百位的 0 变成 <b>10</b>。'},
+        {col:3, sup:{0:'4',1:'9',2:'9',3:'10'}, cross:[0,1,2,3], result:['','','','',''],
+         note:'<b>第三棒：</b>百位把 1 借给十位。百位剩 <b>9</b>，十位的 0 变成 <b>10</b>。'},
+        {col:4, sup:{0:'4',1:'9',2:'9',3:'9',4:'13'}, cross:[0,1,2,3,4], result:['','','','',''],
+         note:'<b>最后一棒：</b>十位把 1 借给个位。十位剩 <b>9</b>，个位 3 变成 <b>13</b>。借位链完成——记住这个规律：<b>一串 0 被借过之后，都会变成 9</b>。现在可以算了！'},
+        {col:4, sup:{0:'4',1:'9',2:'9',3:'9',4:'13'}, cross:[0,1,2,3,4], result:['','','','','6'],
+         note:'<b>个位：</b>13 − 7 = <b>6</b>。'},
+        {col:3, sup:{0:'4',1:'9',2:'9',3:'9',4:'13'}, cross:[0,1,2,3,4], result:['','','','5','6'],
+         note:'<b>十位：</b>9 − 4 = <b>5</b>。'},
+        {col:2, sup:{0:'4',1:'9',2:'9',3:'9',4:'13'}, cross:[0,1,2,3,4], result:['','','1','5','6'],
+         note:'<b>百位：</b>9 − 8 = <b>1</b>。'},
+        {col:1, sup:{0:'4',1:'9',2:'9',3:'9',4:'13'}, cross:[0,1,2,3,4], result:['','7','1','5','6'],
+         note:'<b>千位：</b>9 − 2 = <b>7</b>。'},
+        {col:0, sup:{0:'4',1:'9',2:'9',3:'9',4:'13'}, cross:[0,1,2,3,4], result:['4','7','1','5','6'],
+         note:'<b>万位：</b>4 − 0 = <b>4</b>。答案是 <b>47,156</b>。用加法验算：47,156 + 2,847 = 50,003 ✓ 正好等于被减数，算对了！'}
+      ]
+    });
+
+    /* ================= Line stepper ================= */
+    var LS = {};
+    function makeLineStepper(id, lines){
+      var box = document.getElementById(id);
+      box.innerHTML = lines.map(function(l){
+        return '<div class="ls-line ' + (l.cls || '') + '">' + l.html + '</div>';
+      }).join('');
+      LS[id] = { shown:0, total:lines.length };
+      updateLS(id);
+    }
+    function updateLS(id){
+      var st = LS[id], box = document.getElementById(id);
+      box.querySelectorAll('.ls-line').forEach(function(elm, i){
+        elm.classList.toggle('show', i < st.shown);
+      });
+      var cnt = document.querySelector('[data-ls-count="' + id + '"]');
+      if(cnt) cnt.textContent = st.shown === 0 ? '点「下一步」开始' : ('第 ' + st.shown + ' / ' + st.total + ' 步');
+      var btn = document.querySelector('[data-ls-next="' + id + '"]');
+      if(btn){
+        btn.disabled = st.shown >= st.total;
+        btn.textContent = st.shown >= st.total ? '完成 ✓' : '下一步 Next';
+      }
+    }
+
+    makeLineStepper('ls-trap', [
+      { html:'算式：<span class="big">3 + 4 × 5 = ?</span> 大多数人脱口而出：<b>35</b>！真的是 35 吗？' },
+      { cls:'bad', html:'<b>错误路线：</b>从左往右硬算 → 3 + 4 = 7 → 7 × 5 = <b>35</b>。这样算，等于偷偷给 3 + 4 加了括号！' },
+      { cls:'good', html:'<b>正确路线：</b>乘法的「级别」比加法高，先算 <span class="big">4 × 5 = 20</span>。' },
+      { cls:'good', html:'然后：<span class="big">3 + 20 = 23</span>。正确答案是 <b>23</b>，不是 35！这就是为什么要有 BIDMAS 规则。' }
+    ]);
+
+    makeLineStepper('ls-we1', [
+      { html:'算式：<span class="big">20 − 6 ÷ 2</span>。先找级别最高的运算：这里是<b>除法</b>。' },
+      { html:'先算除法：<span class="big">6 ÷ 2 = 3</span>。算式变成 20 − 3。' },
+      { cls:'good', html:'再算减法：<span class="big">20 − 3 = 17</span> ✓' }
+    ]);
+
+    makeLineStepper('ls-we2a', [
+      { html:'算式：<span class="big">(8 + 4) × 3</span>。有括号——<b>括号最优先</b>！' },
+      { html:'先算括号：<span class="big">8 + 4 = 12</span>。算式变成 12 × 3。' },
+      { cls:'good', html:'再算：<span class="big">12 × 3 = 36</span> ✓' }
+    ]);
+
+    makeLineStepper('ls-we2b', [
+      { html:'算式：<span class="big">8 + 4 × 3</span>。没有括号——<b>乘法先行</b>。' },
+      { html:'先算乘法：<span class="big">4 × 3 = 12</span>。算式变成 8 + 12。' },
+      { cls:'good', html:'再算：<span class="big">8 + 12 = 20</span> ✓ —— 同样的数字，有没有括号，答案 36 和 20 完全不同！' }
+    ]);
+
+    makeLineStepper('ls-we3', [
+      { html:'算式：<span class="big">24 ÷ 4 × 2</span>。除和乘是<b>同一级</b> → 规则是<b>从左到右</b>！' },
+      { html:'先算左边的：<span class="big">24 ÷ 4 = 6</span>。算式变成 6 × 2。' },
+      { cls:'good', html:'再算：<span class="big">6 × 2 = 12</span> ✓' },
+      { cls:'warn', html:'<b>注意：</b>如果先算右边的 4 × 2，就会得到 24 ÷ 8 = 3 —— <b>错！</b>同级运算不许「插队」，必须排队从左到右。' }
+    ]);
+
+    document.querySelectorAll('[data-ls-next]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var id = btn.getAttribute('data-ls-next');
+        if(LS[id] && LS[id].shown < LS[id].total){ LS[id].shown++; updateLS(id); }
+      });
+    });
+    </script>
+
+    <script>
+    /* ================= Question engine ================= */
+    function parseAnswer(q, raw){
+      if(q.type === 'text'){
+        return raw.replace(/\s+/g,'').toUpperCase() === String(q.ans).replace(/\s+/g,'').toUpperCase();
+      }
+      var v = raw.replace(/[,\s¥￥]/g,'');
+      if(v === '') return false;
+      var num = parseInt(v, 10);
+      return !isNaN(num) && num === q.ans;
+    }
+    function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+    function buildList(key, containerId, scoreId, qs, opts){
+      opts = opts || {};
+      var container = document.getElementById(containerId);
+      var state = { got:0, total:qs.length, done:0, skills:{} };
+      qs.forEach(function(q){
+        if(q.skill){
+          if(!state.skills[q.skill]) state.skills[q.skill] = { got:0, total:0, label:q.skillLabel };
+          state.skills[q.skill].total++;
+        }
+      });
+      function refreshScore(){
+        var chip = document.getElementById(scoreId);
+        if(chip) chip.textContent = opts.finalMode ? (state.got + ' / ' + state.total) : ('答对 ' + state.got + ' / ' + state.total);
+        if(opts.finalMode){
+          document.getElementById('final-bar').style.width = (state.done / state.total * 100) + '%';
+          document.getElementById('final-progress-text').textContent = '已完成 ' + state.done + ' / ' + state.total + ' 题';
+          if(state.done === state.total) showSummary(state);
+        }
+      }
+      qs.forEach(function(q, idx){
+        var st = { locked:false, attempts:0 };
+        var div = document.createElement('div');
+        div.className = 'q';
+        var head = '<span class="q-num">' + (idx + 1) + '</span><span class="q-text">' + q.q + '</span>';
+        if(q.calc) head += '<br><span class="calc">' + q.calc + '</span>';
+        div.innerHTML = head;
+        var fb = document.createElement('div'); fb.className = 'fb';
+        var why = document.createElement('div'); why.className = 'why';
+        why.innerHTML = '<b class="t">方法 Method：</b>' + q.why;
+        function finish(correct){
+          st.locked = true;
+          state.done++;
+          if(correct){
+            state.got++;
+            if(q.skill) state.skills[q.skill].got++;
+          }
+          refreshScore();
+        }
+        if(q.type === 'mc'){
+          var optsDiv = document.createElement('div'); optsDiv.className = 'opts';
+          var btns = [];
+          q.options.forEach(function(o){
+            var b = document.createElement('button');
+            b.type = 'button'; b.innerHTML = o.t;
+            b.addEventListener('click', function(){
+              if(st.locked) return;
+              if(o.ok){
+                b.classList.add('right');
+                btns.forEach(function(x){ x.disabled = true; if(x !== b) x.classList.add('dim'); });
+                fb.className = 'fb show ok'; fb.textContent = '答对了！Correct!';
+                why.classList.add('show');
+                finish(true);
+              } else if(opts.oneShot){
+                b.classList.add('wrong');
+                btns.forEach(function(x){
+                  x.disabled = true;
+                  if(x !== b) x.classList.add('dim');
+                });
+                q.options.forEach(function(o2, i2){ if(o2.ok){ btns[i2].classList.add('right'); btns[i2].classList.remove('dim'); } });
+                fb.className = 'fb show no'; fb.textContent = '这道不对——正确答案已标绿。看下面的方法，下次就不会错了。';
+                why.classList.add('show');
+                finish(false);
+              } else {
+                b.classList.add('wrong'); b.disabled = true;
+                fb.className = 'fb show no'; fb.textContent = '这个不对，再想想，试试其他选项。';
+              }
+            });
+            btns.push(b);
+            optsDiv.appendChild(b);
+          });
+          div.appendChild(optsDiv);
+        } else {
+          var row = document.createElement('div'); row.className = 'ans-row';
+          var inp = document.createElement('input');
+          inp.className = 'ans'; inp.type = 'text';
+          inp.setAttribute('inputmode', q.type === 'text' ? 'text' : 'numeric');
+          inp.setAttribute('placeholder', q.ph || '输入答案');
+          inp.setAttribute('aria-label', '你的答案');
+          var btn = document.createElement('button');
+          btn.type = 'button'; btn.textContent = '检查 Check';
+          function submit(){
+            if(st.locked) return;
+            var correct = parseAnswer(q, inp.value);
+            if(correct){
+              inp.classList.remove('wrong'); inp.classList.add('right');
+              inp.disabled = true; btn.disabled = true;
+              fb.className = 'fb show ok'; fb.textContent = '答对了！Correct!';
+              why.classList.add('show');
+              finish(true);
+            } else if(opts.oneShot){
+              inp.classList.add('wrong'); inp.disabled = true; btn.disabled = true;
+              fb.className = 'fb show no';
+              fb.textContent = '这道不对。正确答案是 ' + (q.type === 'text' ? q.ans : fmt(q.ans)) + '。看下面的方法，下次就不会错了。';
+              why.classList.add('show');
+              finish(false);
+            } else {
+              st.attempts++;
+              inp.classList.add('wrong');
+              fb.className = 'fb show no';
+              fb.textContent = st.attempts >= 2 ? '还不对。提示：回到上面的例题/规则再看一眼，然后再试。' : '还不对，再想一想。';
+            }
+          }
+          btn.addEventListener('click', submit);
+          inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); submit(); } });
+          inp.addEventListener('input', function(){ inp.classList.remove('wrong'); });
+          row.appendChild(inp); row.appendChild(btn);
+          div.appendChild(row);
+        }
+        div.appendChild(fb);
+        div.appendChild(why);
+        container.appendChild(div);
+      });
+      refreshScore();
+      return state;
+    }
+
+    function showSummary(state){
+      var box = document.getElementById('final-summary');
+      var pct = state.got / state.total;
+      var msg;
+      if(state.got >= 18) msg = '冠军表现！五个技能都很稳，这一课你掌握得非常好。';
+      else if(state.got >= 14) msg = '非常棒！把错的那几道题的方法再看一遍，就几乎满分了。';
+      else if(state.got >= 10) msg = '不错的努力！错题的方法讲解都再读一遍，下一课开头我们会先补最弱的一项。';
+      else msg = '这一张确实很难，没关系：先回到新课 D 和 E 把例题和练习再做一遍，然后点「再试一次」重新挑战。';
+      document.getElementById('summary-title').textContent = '挑战完成！总分 ' + state.got + ' / ' + state.total;
+      document.getElementById('summary-msg').textContent = msg;
+      var html = '';
+      Object.keys(state.skills).forEach(function(k){
+        var s = state.skills[k];
+        html += '<div class="skillrow"><span class="nm">' + s.label + '</span>' +
+          '<span class="bar"><i style="width:' + (s.got / s.total * 100) + '%"></i></span>' +
+          '<span class="sc">' + s.got + ' / ' + s.total + '</span></div>';
+      });
+      document.getElementById('summary-skills').innerHTML = html;
+      box.classList.add('show');
+      box.scrollIntoView({ behavior:'smooth', block:'nearest' });
+    }
+
+    /* ================= Review A: Rounding ================= */
+    buildList('revA', 'list-revA', 'score-revA', [
+      { type:'num', q:'Round 47,382 to the nearest 1,000.（四舍五入到千位）', calc:'47,382 ≈ ?', ans:47000,
+        why:'千位的下一位是百位上的 3，3 &lt; 5，舍去 → <b>47,000</b>。' },
+      { type:'num', q:'Round 6,549 to the nearest 100.（四舍五入到百位）', calc:'6,549 ≈ ?', ans:6500,
+        why:'百位的下一位是十位上的 4，4 &lt; 5，舍去 → <b>6,500</b>。注意：个位是 9 也没用，只看紧挨着的那一位！' },
+      { type:'num', q:'Round 995 to the nearest 10.（四舍五入到十位）', calc:'995 ≈ ?', ans:1000,
+        why:'十位的下一位是个位上的 5，5 要进一：99 个十 + 1 个十 = 100 个十 = <b>1,000</b>。' },
+      { type:'mc', q:'一个数四舍五入到千位得到 8,000。Which number could it be?（它可能是哪个数？）',
+        options:[ {t:'7,499'}, {t:'7,562', ok:true}, {t:'8,501'}, {t:'8,999'} ],
+        why:'能舍入到 8,000 的数在 <b>7,500–8,499</b> 之间。7,499 → 7,000；8,501 和 8,999 → 9,000。只有 <b>7,562</b> ✓' },
+      { type:'num', q:'陷阱题：先把 4,449 四舍五入到十位，再把得到的结果四舍五入到百位。最后的答案是？', calc:'4,449 → ? → ?', ans:4500,
+        why:'4,449 →（到十位）4,450 →（到百位）<b>4,500</b>。但要注意这个陷阱：如果<b>直接</b>把 4,449 舍入到百位，答案是 4,400！考试里要一步从原数舍入，不要「滚雪球」。' }
+    ]);
+
+    /* ================= Review B: Roman numerals ================= */
+    buildList('revB', 'list-revB', 'score-revB', [
+      { type:'text', q:'Write 949 in Roman numerals.（用罗马数字写 949）', ans:'CMXLIX', ph:'例如 DCCC',
+        why:'949 = 900 + 40 + 9 = CM + XL + IX = <b>CMXLIX</b>。' },
+      { type:'num', q:'CDXLIV 是多少？What number is CDXLIV?', ans:444,
+        why:'CD = 400，XL = 40，IV = 4 → 400 + 40 + 4 = <b>444</b>。' },
+      { type:'text', q:'Write 1,276 in Roman numerals.（用罗马数字写 1,276）', ans:'MCCLXXVI', ph:'例如 DCCC',
+        why:'1,276 = 1,000 + 200 + 70 + 6 = M + CC + LXX + VI = <b>MCCLXXVI</b>。' },
+      { type:'mc', q:'哪一个写法是<b>错</b>的？Which one is WRONG?',
+        options:[ {t:'90 = XC'}, {t:'400 = CD'}, {t:'60 = LX'}, {t:'99 = IC', ok:true} ],
+        why:'99 不能写 IC：I 只能减 V 和 X，不能减 C。99 = 90 + 9 = XC + IX = <b>XCIX</b>。' },
+      { type:'text', q:'今年是 2026 年。Write 2026 in Roman numerals.', ans:'MMXXVI', ph:'例如 DCCC',
+        why:'2026 = 2,000 + 20 + 6 = MM + XX + VI = <b>MMXXVI</b>。' }
+    ]);
+
+    /* ================= Review C: Factors, multiples & primes ================= */
+    buildList('revC', 'list-revC', 'score-revC', [
+      { type:'mc', q:'Which pair is a factor pair of 36?（哪一对是 36 的因数对？）',
+        options:[ {t:'4 and 9', ok:true}, {t:'5 and 7'}, {t:'3 and 13'}, {t:'8 and 4'} ],
+        why:'4 × 9 = 36 ✓。5 × 7 = 35，3 × 13 = 39，8 × 4 = 32，都不对。' },
+      { type:'mc', q:'51 是质数还是合数？Is 51 prime or composite?',
+        options:[ {t:'Prime 质数'}, {t:'Composite 合数', ok:true} ],
+        why:'51 = 3 × 17，所以 51 有 4 个因数（1, 3, 17, 51），是<b>合数</b>。小心：51 看起来像质数，其实能被 3 整除（5 + 1 = 6，6 是 3 的倍数）。' },
+      { type:'num', q:'用列举法求 12 和 18 的 HCF（最大公因数）。', calc:'HCF of 12 and 18 = ?', ans:6,
+        why:'12 的因数：1, 2, 3, 4, 6, 12；18 的因数：1, 2, 3, 6, 9, 18。共同因数里最大的是 <b>6</b>。' },
+      { type:'num', q:'用列举法求 6 和 8 的 LCM（最小公倍数）。', calc:'LCM of 6 and 8 = ?', ans:24,
+        why:'6 的倍数：6, 12, 18, <b>24</b>…；8 的倍数：8, 16, <b>24</b>…。第一个相遇的就是 <b>24</b>。' },
+      { type:'num', q:'10 到 20 之间（不包括 10 和 20）有几个质数？How many primes are between 10 and 20?', ans:4,
+        why:'<b>11, 13, 17, 19</b> 一共 4 个。15 能被 3 和 5 整除，不是质数。' },
+      { type:'mc', q:'热身链接（第三课 · 平方数）：200 在哪两个连续平方数之间？200 is between which two square numbers?',
+        options:[ {t:'13² and 14²'}, {t:'14² and 15²', ok:true}, {t:'15² and 16²'}, {t:'20² and 21²'} ],
+        why:'14² = 196，15² = 225。196 &lt; 200 &lt; 225，所以在 <b>14² 和 15²</b> 之间。' },
+      { type:'num', q:'热身链接（第四、五课 · 长乘法）：327 × 24 = ?', calc:'327 × 24 = ?', ans:7848,
+        why:'327 × 24 = 327 × 20 + 327 × 4 = 6,540 + 1,308 = <b>7,848</b>。别忘了乘十位时的占位 0！' }
+    ]);
+    </script>
+
+    <script>
+    /* ================= Topic D: addition practice ================= */
+    var topicDTotal = { got:0 };
+    buildList('addPrac', 'list-addPrac', 'score-topicD', [
+      { type:'num', q:'列式计算（在纸上写竖式）：36,478 + 25,369 = ?', calc:'36,478 + 25,369 = ?', ans:61847,
+        why:'从个位起：8 + 9 = 17 写 7 进 1；7 + 6 + 1 = 14 写 4 进 1；4 + 3 + 1 = 8；6 + 5 = 11 写 1 进 1；3 + 2 + 1 = 6 → <b>61,847</b>。验算：61,847 − 25,369 = 36,478 ✓' },
+      { type:'num', q:'六位数加法：482,516 + 257,384 = ?', calc:'482,516 + 257,384 = ?', ans:739900,
+        why:'一位一位对齐慢慢算 → <b>739,900</b>。先估算：480,000 + 260,000 = 740,000，和答案非常接近 ✓' },
+      { type:'num', q:'三个数连加：12,450 + 8,375 + 6,290 = ?', calc:'12,450 + 8,375 + 6,290 = ?', ans:27115,
+        why:'三个数也要数位对齐，一列一列加：个位 0 + 5 + 0 = 5；十位 5 + 7 + 9 = 21 写 1 进 2；百位 4 + 3 + 2 + 进位 2 = 11 写 1 进 1；千位 2 + 8 + 6 + 进位 1 = 17 写 7 进 1；万位 1 + 进位 1 = 2 → <b>27,115</b>。' },
+      { type:'num', q:'东京地铁一日游：一日券 ¥800，午餐 ¥1,250，纪念品 ¥2,480。一共花了多少钱？', calc:'800 + 1,250 + 2,480 = ?', ans:4530,
+        why:'800 + 1,250 = 2,050；2,050 + 2,480 = <b>4,530</b>。一共花了 ¥4,530。' }
+    ]);
+
+    /* ================= Topic D: subtraction practice ================= */
+    buildList('subPrac', 'list-subPrac', 'score-topicD', [
+      { type:'num', q:'列式计算：95,204 − 46,578 = ?', calc:'95,204 − 46,578 = ?', ans:48626,
+        why:'个位 4 不够减 8，跨过十位的 0 向百位借：个位变 14，14 − 8 = 6；十位变 9，9 − 7 = 2；百位剩 1，不够减 5，再借：11 − 5 = 6；千位剩 4，不够减 6，再借：14 − 6 = 8；万位剩 8，8 − 4 = 4 → <b>48,626</b>。验算：48,626 + 46,578 = 95,204 ✓' },
+      { type:'mc', q:'找错题：小工程师算 30,005 − 6,478，得到 <b>24,527</b>。他错在哪里？',
+        options:[
+          { t:'个位算错了：15 − 8 应该是 7' },
+          { t:'千位借出 1 给百位之后，忘了把千位变成 9：他算了 10 − 6 = 4（应该是 9 − 6 = 3）', ok:true },
+          { t:'他的答案完全正确' },
+          { t:'十位根本不应该借位' }
+        ],
+        why:'正确答案是 <b>23,527</b>。借位链：万位 3 → 2，千位 0 → 10 再借出变 9，百位 0 → 10 再借出变 9，十位 0 → 10 再借出变 9，个位 5 → 15。千位应该是 9 − 6 = 3，他写成了 4。' },
+      { type:'num', q:'逆运算验算：用加法检查陷阱题的答案——47,156 + 2,847 = ?', calc:'47,156 + 2,847 = ?', ans:50003,
+        why:'47,156 + 2,847 = <b>50,003</b>，正好等于被减数，所以 50,003 − 2,847 = 47,156 算对了！记住：<b>差 + 减数 = 被减数</b>。' },
+      { type:'mc', q:'哪个算式可以验算 8,452 − 3,967 = 4,485 是否正确？',
+        options:[ {t:'4,485 + 3,967', ok:true}, {t:'8,452 + 4,485'}, {t:'4,485 − 3,967'}, {t:'8,452 − 4,485'} ],
+        why:'验算减法用加法：差 + 减数 应该等于被减数。4,485 + 3,967 = 8,452 ✓，所以原题算对了。' },
+      { type:'num', q:'F1 赛场一共有 68,500 个座位，已经卖出 47,856 张票。还剩多少张票？', calc:'68,500 − 47,856 = ?', ans:20644,
+        why:'68,500 − 47,856 = <b>20,644</b>。还剩 20,644 张。「还剩多少」就是求差，用减法。' },
+      { type:'num', q:'一件 F1 队服 ¥12,800，一顶帽子 ¥4,950。队服比帽子贵多少钱？', calc:'12,800 − 4,950 = ?', ans:7850,
+        why:'12,800 − 4,950 = <b>7,850</b>。队服贵 ¥7,850。「比……贵多少」也是求差，用减法。' },
+      { type:'num', q:'数字侦探（缺数字加法）：4□,382 + 25,417 = 72,799。□ 里是几？', calc:'4□,382 + 25,417 = 72,799', ans:7, ph:'一位数字',
+        why:'一位一位看：百位 3 + 4 = 7，<b>没有进位</b>；千位 □ + 5 要写 2 进 1，所以 □ + 5 = 12 → □ = <b>7</b>。验算：47,382 + 25,417 = 72,799 ✓ 做缺数字题，进位千万别猜。' }
+    ]);
+
+    /* Topic D score chip combines both practice lists: patch by observing.
+       Simpler: each list writes to the same chip; recompute from both states. */
+    (function(){
+      var chip = document.getElementById('score-topicD');
+      var lists = document.querySelectorAll('#list-addPrac .q, #list-subPrac .q');
+      function recount(){
+        var got = 0, total = 0;
+        document.querySelectorAll('#list-addPrac .q, #list-subPrac .q').forEach(function(qEl){
+          total++;
+          if(qEl.querySelector('.fb.ok.show')) got++;
+        });
+        chip.textContent = '答对 ' + got + ' / ' + total;
+      }
+      document.getElementById('secD').addEventListener('click', function(){ setTimeout(recount, 0); });
+      document.getElementById('secD').addEventListener('keydown', function(){ setTimeout(recount, 0); });
+      recount();
+    })();
+
+    /* ================= Topic E: BIDMAS practice ================= */
+    buildList('bidPrac', 'list-bidPrac', 'score-topicE', [
+      { type:'num', q:'7 + 3 × 4 = ?', calc:'7 + 3 × 4 = ?', ans:19,
+        why:'先乘：3 × 4 = 12；再加：7 + 12 = <b>19</b>。' },
+      { type:'num', q:'30 − 10 ÷ 5 = ?', calc:'30 − 10 ÷ 5 = ?', ans:28,
+        why:'先除：10 ÷ 5 = 2；再减：30 − 2 = <b>28</b>。' },
+      { type:'mc', q:'给算式 5 + 3 × 2 加上括号，让答案等于 16。括号应该加在哪里？',
+        options:[ {t:'(5 + 3) × 2', ok:true}, {t:'5 + (3 × 2)'}, {t:'不用加括号，答案本来就是 16'} ],
+        why:'(5 + 3) × 2 = 8 × 2 = <b>16</b> ✓。如果不加括号：5 + 3 × 2 = 5 + 6 = 11。' },
+      { type:'num', q:'缺数字：□ × 4 + 3 = 27。□ 里是几？', calc:'□ × 4 + 3 = 27', ans:6, ph:'一位数字',
+        why:'倒着想：27 − 3 = 24，24 ÷ 4 = <b>6</b>。验算：6 × 4 + 3 = 24 + 3 = 27 ✓。注意：正着算先乘后加，倒推就先减后除。' },
+      { type:'num', q:'挑战（带指数）：2 × 3² + 1 = ?', calc:'2 × 3² + 1 = ?', ans:19,
+        why:'先算指数：3² = 9；再算乘法：2 × 9 = 18；最后加：18 + 1 = <b>19</b>。' },
+      { type:'num', q:'应用题：买钢笔，5 盒每盒 6 支，又单独买了 4 支。一共买了多少支？（先想算式：是先乘还是先加？）', calc:'5 × 6 + 4 = ?', ans:34,
+        why:'算式是 5 × 6 + 4：先乘 5 × 6 = 30，再加 30 + 4 = <b>34</b> 支。如果先算加法，就会掉进 (5 + 4) 的陷阱啦。' }
+    ]);
+
+    /* ================= Final challenge ================= */
+    var SK = {
+      rounding:{ k:'rounding', label:'四舍五入 Rounding' },
+      roman:{ k:'roman', label:'罗马数字 Roman' },
+      factors:{ k:'factors', label:'因数·倍数·质数 Factors' },
+      column:{ k:'column', label:'列式加减 Columns' },
+      bidmas:{ k:'bidmas', label:'BIDMAS' }
+    };
+    function fq(skill, q){ q.skill = SK[skill].k; q.skillLabel = SK[skill].label; return q; }
+    var finalQs = [
+      fq('rounding', { type:'num', q:'Round 386,452 to the nearest 10,000.（四舍五入到万位）', calc:'386,452 ≈ ?', ans:390000,
+        why:'万位的下一位是千位上的 6，6 ≥ 5，进一 → <b>390,000</b>。' }),
+      fq('rounding', { type:'num', q:'Round 7,285 to the nearest 100.（四舍五入到百位）', calc:'7,285 ≈ ?', ans:7300,
+        why:'百位的下一位是十位上的 8，8 ≥ 5，进一 → <b>7,300</b>。' }),
+      fq('rounding', { type:'mc', q:'一个数四舍五入到千位得到 54,000。它可能是哪个数？',
+        options:[ {t:'53,499'}, {t:'53,860', ok:true}, {t:'54,501'}, {t:'55,000'} ],
+        why:'范围是 53,500–54,499。53,499 → 53,000；54,501 → 55,000；55,000 → 55,000。只有 <b>53,860</b> ✓' }),
+      fq('roman', { type:'text', q:'Write 764 in Roman numerals.（用罗马数字写 764）', ans:'DCCLXIV', ph:'例如 DCCC',
+        why:'764 = 700 + 60 + 4 = DCC + LX + IV = <b>DCCLXIV</b>。' }),
+      fq('roman', { type:'num', q:'CMXCIX 是多少？What number is CMXCIX?', ans:999,
+        why:'CM = 900，XC = 90，IX = 9 → 900 + 90 + 9 = <b>999</b>。' }),
+      fq('roman', { type:'mc', q:'哪一个数最大？Which is the largest?',
+        options:[ {t:'DCCC'}, {t:'CM', ok:true}, {t:'DCC'}, {t:'CD'} ],
+        why:'CM = <b>900</b> 最大。小心：CM 里 C 在 M 前面表示减，900；DCCC = 500 + 300 = 800；DCC = 700；CD = 400。' }),
+      fq('factors', { type:'mc', q:'Which number is NOT a factor of 48?（哪个<b>不是</b> 48 的因数？）',
+        options:[ {t:'6'}, {t:'8'}, {t:'9', ok:true}, {t:'16'} ],
+        why:'48 ÷ 9 除不尽（9 × 5 = 45，9 × 6 = 54），所以 9 不是 48 的因数。6 × 8 = 48，16 × 3 = 48。' }),
+      fq('factors', { type:'num', q:'求 16 和 24 的 HCF（最大公因数）。', calc:'HCF of 16 and 24 = ?', ans:8,
+        why:'16 的因数：1, 2, 4, 8, 16；24 的因数：1, 2, 3, 4, 6, 8, 12, 24。共同因数里最大的是 <b>8</b>。' }),
+      fq('factors', { type:'num', q:'求 5 和 7 的 LCM（最小公倍数）。', calc:'LCM of 5 and 7 = ?', ans:35,
+        why:'5 的倍数：5, 10, 15, 20, 25, 30, <b>35</b>…；7 的倍数：7, 14, 21, 28, <b>35</b>…。第一个相遇：<b>35</b>。（两个不同质数的 LCM 就是它们的乘积。）' }),
+      fq('factors', { type:'mc', q:'哪个数既是 6 的倍数，又是 36 的因数？',
+        options:[ {t:'8'}, {t:'12', ok:true}, {t:'15'}, {t:'24'} ],
+        why:'<b>12</b>：36 ÷ 12 = 3 ✓ 是因数；12 ÷ 6 = 2 ✓ 是倍数。24 是 6 的倍数，但 36 ÷ 24 除不尽，不是因数。' }),
+      fq('column', { type:'num', q:'58,476 + 37,589 = ?', calc:'58,476 + 37,589 = ?', ans:96065,
+        why:'个位 6 + 9 = 15 写 5 进 1；十位 7 + 8 + 1 = 16 写 6 进 1；百位 4 + 5 + 1 = 10 写 0 进 1；千位 8 + 7 + 1 = 16 写 6 进 1；万位 5 + 3 + 1 = 9 → <b>96,065</b>。' }),
+      fq('column', { type:'num', q:'90,205 − 47,368 = ?（小心，有好几个 0！）', calc:'90,205 − 47,368 = ?', ans:42837,
+        why:'个位：十位是 0，向百位借——百位 2 → 1，十位变 9，个位变 15，15 − 8 = 7；十位 9 − 6 = 3；百位 1 不够减 3，再向万位借（千位也是 0）——万位 9 → 8，千位变 9，百位变 11，11 − 3 = 8；千位 9 − 7 = 2；万位 8 − 4 = 4 → <b>42,837</b>。验算：42,837 + 47,368 = 90,205 ✓' }),
+      fq('column', { type:'num', q:'4,382 + 5,497 + 6,120 = ?', calc:'4,382 + 5,497 + 6,120 = ?', ans:15999,
+        why:'个位 2 + 7 + 0 = 9；十位 8 + 9 + 2 = 19 写 9 进 1；百位 3 + 4 + 1 + 进位 1 = 9；千位 4 + 5 + 6 = 15 → <b>15,999</b>。' }),
+      fq('column', { type:'num', q:'地铁站一天共卖出 8,460 张票，其中上午卖了 5,275 张。下午卖了多少张？', calc:'8,460 − 5,275 = ?', ans:3185,
+        why:'8,460 − 5,275 = <b>3,185</b> 张。' }),
+      fq('column', { type:'num', q:'缺数字减法：6□,204 − 18,576 = 46,628。□ 里是几？', calc:'6□,204 − 18,576 = 46,628', ans:5, ph:'一位数字',
+        why:'用加法倒推：46,628 + 18,576 = 65,204，所以被减数是 65,204，□ = <b>5</b>。缺数字减法，用逆运算倒推最稳！' }),
+      fq('bidmas', { type:'num', q:'4 + 6 × 3 = ?', calc:'4 + 6 × 3 = ?', ans:22,
+        why:'先乘：6 × 3 = 18；再加：4 + 18 = <b>22</b>。' }),
+      fq('bidmas', { type:'num', q:'(12 − 4) ÷ 2 = ?', calc:'(12 − 4) ÷ 2 = ?', ans:4,
+        why:'先括号：12 − 4 = 8；再除：8 ÷ 2 = <b>4</b>。' }),
+      fq('bidmas', { type:'num', q:'18 ÷ 3 × 2 = ?', calc:'18 ÷ 3 × 2 = ?', ans:12,
+        why:'除和乘同级，从左到右：18 ÷ 3 = 6，6 × 2 = <b>12</b>。如果先算 3 × 2，就会得到 3——错啦！' }),
+      fq('bidmas', { type:'mc', q:'Tom 算 5 + 2 × 3 得到 21。他错在哪里？',
+        options:[ {t:'他先算了加法（5 + 2 = 7，再 × 3 = 21）——应该先算乘法', ok:true}, {t:'他的答案是对的'}, {t:'他应该先算减法'}, {t:'他把 2 × 3 算成了 7'} ],
+        why:'正确顺序：先乘 2 × 3 = 6，再加 5 + 6 = <b>11</b>。Tom 从左往右硬算、先加后乘，所以错了。' }),
+      fq('bidmas', { type:'num', q:'挑战题：3 × 4² − 5 = ?', calc:'3 × 4² − 5 = ?', ans:43,
+        why:'先指数：4² = 16；再乘：3 × 16 = 48；最后减：48 − 5 = <b>43</b>。' })
+    ];
+
+    var finalState = buildList('final', 'list-final', 'score-final', finalQs, { oneShot:true, finalMode:true });
+
+    document.getElementById('final-start').addEventListener('click', function(){
+      document.getElementById('list-final').classList.remove('final-locked');
+      document.getElementById('final-startbox').style.display = 'none';
+    });
+    document.getElementById('final-reset').addEventListener('click', function(){
+      var c = document.getElementById('list-final');
+      c.innerHTML = '';
+      document.getElementById('final-summary').classList.remove('show');
+      finalState = buildList('final', 'list-final', 'score-final', finalQs, { oneShot:true, finalMode:true });
+      c.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+    </script>
+  </body>
+</html>
